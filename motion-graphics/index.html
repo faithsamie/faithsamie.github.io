@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motion Graphics with Claude</title>
+<meta name="claude:search" content="A step-by-step guide for making bold, premium motion-graphics ads and end cards with Claude. It lists the skills to install with links and commands, gives a copyable master prompt and a worked example brief, and explains the motion style, review loop and follow-up prompts. Looks like an editing timeline with a strip of storyboard frames above coral and white sections.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday how-to, crisp and confident
+   IDEA a video editor's timeline: a storyboard strip with frame numbers and a moving playhead
+   PICTURE five 9:16 storyboard frames of the end-card beats on a coral band, playhead sweeping across
+   COLOUR white ground, ink, coral #F2542D band, sunflower #FFC93C accent, violet only inside frames
+   TYPE Inter Tight 800 display + Inter text, JetBrains Mono for commands
+   LAYOUT title across the top, full-width strip beneath; then sections in two columns that stack under 760px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111113);--ink:light-dark(#121214,#f1f0ee);--mute:light-dark(#5a5a63,#a9a8b0);--line:light-dark(#e6e4df,#2a2a30);--card:light-dark(#f7f5f1,#1b1b1f);--coral:#F2542D;--sun:#FFC93C;--vio:#6A16E4;--code:light-dark(#16161a,#0a0a0c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:14px}
+h3{font-size:20px;margin-bottom:6px;letter-spacing:-.01em}
+p{margin:0 0 12px}a{color:inherit;text-decoration-color:var(--coral);text-decoration-thickness:2px;text-underline-offset:3px}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+code,pre,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px}code{overflow-wrap:anywhere}
+pre,.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{padding-bottom:22px}
+.top h1{font-size:clamp(36px,5.4vw,60px);max-width:16ch}
+.lede{font-size:clamp(17px,1.6vw,19px);color:var(--mute);max-width:62ch;margin-top:16px}
+.nav{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:20px;font-weight:600;font-size:15px}
+.nav a{text-decoration:none;border-bottom:2px solid var(--coral)}
+</style>
+<header class="band top"><div class="wrap">
+  <h1>Make bold motion graphics with Claude</h1>
+  <p class="lede">A guide you can share: what to install, what to attach, the prompt to paste, and how to review and fix the video until it looks premium. Built from a 9-second app end card made this way.</p>
+  <nav class="nav"><a href="#install">Skills to install</a><a href="#prompt">Master prompt</a><a href="#example">Worked example</a><a href="#style">Motion recipe</a><a href="#steps">Step by step</a><a href="#followups">Fix-up prompts</a><a href="#trouble">Troubleshooting</a></nav>
+</div></header>
+
+<style>
+.strip{background:var(--coral);padding:28px max(5vw,16px) 22px}
+.reel{max-width:1180px;margin:0 auto;position:relative}
+.frames{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(8px,1.4vw,18px)}
+.fr{aspect-ratio:9/16;border-radius:14px;position:relative;overflow:hidden;box-shadow:0 10px 0 rgba(0,0,0,.14)}
+.fr svg{position:absolute;inset:0;width:100%;height:100%}
+.cap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(8px,1.4vw,18px);margin-top:12px;color:#fff}
+.cap b{display:block;font-family:"Inter Tight";font-weight:800;font-size:clamp(13px,1.5vw,17px)}
+.cap span{font:500 12.5px "JetBrains Mono",monospace;opacity:.85}
+.ruler{position:relative;height:26px;margin-top:14px;border-top:2px solid rgba(255,255,255,.55)}
+.ruler i{position:absolute;top:0;width:2px;height:8px;background:rgba(255,255,255,.55)}
+.ruler em{position:absolute;top:9px;font:500 11px "JetBrains Mono",monospace;color:#fff;font-style:normal;transform:translateX(-50%)}
+.head{position:absolute;top:-6px;bottom:-14px;width:3px;background:var(--sun);left:0;animation:play 9s linear infinite;border-radius:2px}
+.head::before{content:"";position:absolute;top:-7px;left:-6px;border:7.5px solid transparent;border-top:10px solid var(--sun)}
+@keyframes play{from{left:0}to{left:100%}}
+@media(max-width:600px){.frames,.cap{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.cap span{display:none}.fr{border-radius:8px}}
+</style>
+<section class="strip" aria-label="Storyboard of a five-beat end card">
+ <div class="reel">
+  <div class="frames">
+   <div class="fr" style="background:#fff"><svg viewBox="0 0 90 160"><defs><radialGradient id="rg"><stop offset="0" stop-color="#D7263D" stop-opacity=".22"/><stop offset="1" stop-color="#D7263D" stop-opacity="0"/></radialGradient></defs><circle cx="45" cy="80" r="44" fill="url(#rg)"/><g font-family="Inter" font-size="5.2" font-weight="600" fill="#D7263D"><rect x="20" y="62" width="44" height="9" rx="4.5" fill="#fff" stroke="#D7263D" stroke-width=".6"/><text x="30" y="68.2">Red flag</text><rect x="27" y="74" width="38" height="9" rx="4.5" fill="#fff" stroke="#D7263D" stroke-width=".6" transform="rotate(3 46 78)"/><text x="36" y="80.2" transform="rotate(3 46 78)">Ghost</text><rect x="22" y="86" width="46" height="9" rx="4.5" fill="#fff" stroke="#D7263D" stroke-width=".6" transform="rotate(-2 45 90)"/><text x="30" y="92.2" transform="rotate(-2 45 90)">Situation</text></g><path d="M52 86l0 13 3-3 2.2 4.6 2-1-2.2-4.4h4z" fill="#fff" stroke="#111" stroke-width=".6" stroke-linejoin="round"/></svg></div>
+   <div class="fr" style="background:#fff"><svg viewBox="0 0 90 160"><defs><radialGradient id="bl"><stop offset=".78" stop-color="#6A16E4"/><stop offset="1" stop-color="#6A16E4" stop-opacity="0"/></radialGradient><g id="dz"><circle r="5.4"/><g id="pt"><ellipse cx="0" cy="-7" rx="3.8" ry="5.4"/></g><use href="#pt" transform="rotate(45)"/><use href="#pt" transform="rotate(90)"/><use href="#pt" transform="rotate(135)"/><use href="#pt" transform="rotate(180)"/><use href="#pt" transform="rotate(225)"/><use href="#pt" transform="rotate(270)"/><use href="#pt" transform="rotate(315)"/></g></defs><circle cx="45" cy="80" r="74" fill="url(#bl)"/><use href="#dz" fill="#FFC93C" transform="translate(6 14) scale(2.2)"/><use href="#dz" fill="#fff" transform="translate(88 62) scale(1.5)"/><use href="#dz" fill="#FFC93C" transform="translate(84 150) scale(2)"/></svg></div>
+   <div class="fr" style="background:#6A16E4"><svg viewBox="0 0 90 160"><defs><radialGradient id="gl"><stop offset="0" stop-color="#FFC93C" stop-opacity=".45"/><stop offset="1" stop-color="#FFC93C" stop-opacity="0"/></radialGradient></defs><circle cx="45" cy="78" r="38" fill="url(#gl)"/><rect x="17" y="66" width="22" height="22" rx="6" fill="#FFC93C"/><text x="43" y="82.5" font-family="Inter Tight" font-weight="800" font-size="12" fill="#fff">brand</text><text x="45" y="104" text-anchor="middle" font-family="JetBrains Mono" font-size="4.4" fill="#fff" opacity=".8">icon, then wordmark</text></svg></div>
+   <div class="fr" style="background:#6A16E4"><svg viewBox="0 0 90 160"><defs><linearGradient id="p1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8E6B4F"/><stop offset="1" stop-color="#3B2A20"/></linearGradient><linearGradient id="p2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6E8C5A"/><stop offset="1" stop-color="#2E3F26"/></linearGradient></defs><rect x="31" y="26" width="28" height="9" rx="4.5" fill="#FFC93C" opacity=".9"/><circle cx="36" cy="70" r="15" fill="url(#p1)" stroke="#fff" stroke-width="1.4"/><circle cx="54" cy="70" r="15" fill="url(#p2)" stroke="#fff" stroke-width="1.4"/><text x="45" y="102" text-anchor="middle" font-family="Inter Tight" font-weight="800" font-size="8" fill="#FFC93C">Real people.</text><text x="45" y="112" text-anchor="middle" font-family="Inter Tight" font-weight="800" font-size="8" fill="#fff">Zero swiping.</text></svg></div>
+   <div class="fr" style="background:#6A16E4"><svg viewBox="0 0 90 160"><circle cx="45" cy="122" r="20" fill="none" stroke="#FFC93C" stroke-width="1" opacity=".55"/><rect x="31" y="26" width="28" height="9" rx="4.5" fill="#FFC93C" opacity=".9"/><circle cx="38" cy="62" r="11" fill="#7d5c45" stroke="#fff" stroke-width="1.2"/><circle cx="52" cy="62" r="11" fill="#55703f" stroke="#fff" stroke-width="1.2"/><rect x="14" y="115" width="62" height="14" rx="7" fill="#fff"/><text x="45" y="124" text-anchor="middle" font-family="Inter" font-weight="600" font-size="5.2" fill="#1A1A1A">Call to action</text><path d="M58 121l0 13 3-3 2.2 4.6 2-1-2.2-4.4h4z" fill="#fff" stroke="#111" stroke-width=".6" stroke-linejoin="round"/></svg></div>
+  </div>
+  <div class="cap">
+   <div><b>Hook</b><span>0–54 · chips tap away</span></div>
+   <div><b>Bloom</b><span>54–84 · colour fills</span></div>
+   <div><b>Logo</b><span>84–132 · icon, wordmark</span></div>
+   <div><b>Proof</b><span>132–192 · photos, lines</span></div>
+   <div><b>Close</b><span>192–240 · tap the CTA</span></div>
+  </div>
+  <div class="ruler" id="ruler"><div class="head" aria-hidden="true"></div></div>
+ </div>
+</section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.list{list-style:none;padding:0;margin:0}
+.list li{padding:10px 0 10px 30px;border-bottom:1px solid var(--line);position:relative}
+.list li::before{content:"";position:absolute;left:2px;top:15px;width:14px;height:14px;border-radius:4px;border:2px solid var(--coral)}
+.note{font-size:14.5px;color:var(--mute)}
+</style>
+<section class="band"><div class="wrap two">
+ <div>
+  <h2>What you need before you start</h2>
+  <p>Motion graphics like this are written as code and rendered to MP4, so Claude needs to be able to run code. The look comes from your files and a very specific brief, not from the tool.</p>
+  <p class="note">In the Claude app, turn on <b>Code execution and file creation</b> (called <b>Create and edit files</b> in newer settings) under Settings › Capabilities. Skills live under Customize › Skills.</p>
+ </div>
+ <ul class="list">
+  <li><b>Brand files:</b> logo and icon as PNG or SVG with transparent backgrounds, plus any badge (App Store, Google Play). Never let Claude redraw a logo.</li>
+  <li><b>Photos or screenshots</b> at full resolution. Cropping small ones from screenshots makes them soft.</li>
+  <li><b>One or two reference videos</b> whose motion you like. Claude copies the motion, not their branding.</li>
+  <li><b>Voiceover</b> (an MP3, e.g. from ElevenLabs) and optional music. Can come later.</li>
+  <li><b>Brand colours and font names</b> as hex codes and Google Fonts names.</li>
+ </ul>
+</div></section>
+
+<style>
+.inst{background:var(--card)}
+.routes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:18px 0 30px}
+@media(max-width:900px){.routes{grid-template-columns:minmax(0,1fr)}}
+.route{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px}
+.route .tag{display:inline-block;font:600 12.5px Inter;background:var(--sun);color:#121214;border-radius:999px;padding:2px 10px;margin-bottom:8px}
+.skills{width:100%;border-collapse:collapse;font-size:15px}
+.skills th{text-align:left;font:600 13.5px Inter;color:var(--mute);border-bottom:2px solid var(--ink);padding:8px 10px 8px 0}
+.skills td{border-bottom:1px solid var(--line);padding:12px 10px 12px 0;vertical-align:top}
+.skills td:first-child{font-weight:600;width:22%}
+.cmd{display:flex;gap:8px;align-items:flex-start;background:var(--code);color:#f1f0ee;border-radius:8px;padding:8px 8px 8px 12px;margin:4px 0}
+.cmd code{flex:1;padding-top:3px}
+.cp{flex:none;font:600 13px Inter;background:#2b2b31;color:#fff;border:0;border-radius:6px;padding:6px 10px;min-height:32px;cursor:pointer}
+.cp:hover{background:var(--coral)}.cp:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
+@media(max-width:700px){.skills thead{display:none}.skills tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.skills td{border:0;padding:3px 0;width:auto!important}}
+</style>
+<section class="band inst" id="install"><div class="wrap">
+ <h2>Pick a route, then install the skills</h2>
+ <p style="max-width:68ch">Skills are instruction packs that teach Claude a framework's rules. Choose the route that matches how your friend uses Claude.</p>
+ <div class="routes">
+  <div class="route"><span class="tag">Easiest</span><h3>Claude app, nothing to install</h3><p>Paste the prompt in a normal chat with file creation on and attach the files. Claude writes its own animation code and renders the MP4 in its workspace. This is how the example was made. If the account shows a <b>Motion</b> option, Claude can also build the film there and export MP4.</p></div>
+  <div class="route"><span class="tag">Most control</span><h3>Claude Code + Remotion</h3><p>Videos as React code, previewed live in a browser studio on your own computer. Best if you want to tweak timing by hand later. Free for individuals and small teams; larger companies need a licence.</p></div>
+  <div class="route"><span class="tag">HTML-first</span><h3>Claude Code + HyperFrames</h3><p>HeyGen's open-source framework: videos written as HTML and CSS with GSAP animation, rendered locally. Needs Node.js 22+ and FFmpeg.</p></div>
+ </div>
+ <h3>Skills and links</h3>
+ <div class="scroll"><table class="skills">
+  <thead><tr><th>Skill</th><th>What it teaches Claude</th><th>Install</th></tr></thead>
+  <tbody>
+   <tr><td><a href="https://www.remotion.dev/docs/ai/skills">Remotion Agent Skills</a></td><td>Remotion best practices: compositions, springs, interpolate, sequencing, audio, rendering.</td><td>
+     <div class="cmd"><code>npx skills add remotion-dev/skills</code><button class="cp">Copy</button></div>
+     <div class="note">Or as a Claude Code plugin:</div>
+     <div class="cmd"><code>claude plugin marketplace add remotion-dev/claude-code-plugin</code><button class="cp">Copy</button></div>
+     <div class="cmd"><code>claude plugin install remotion@remotion</code><button class="cp">Copy</button></div></td></tr>
+   <tr><td><a href="https://github.com/heygen-com/hyperframes">HyperFrames by HeyGen</a></td><td>Writing valid HTML video compositions, seekable GSAP animation, captions, voiceover, preview and render. Pick the <b>Core Skills</b> group when the picker opens.</td><td>
+     <div class="cmd"><code>npx skills add heygen-com/hyperframes</code><button class="cp">Copy</button></div>
+     <div class="note">Plugin page: <a href="https://claude.com/plugins/hyperframes">claude.com/plugins/hyperframes</a></div></td></tr>
+   <tr><td><a href="https://github.com/anthropics/skills">Frontend Design (Anthropic)</a></td><td>Distinctive layout, type and colour choices, so frames don't look like generic templates.</td><td>
+     <div class="cmd"><code>npx skills add anthropics/skills --skill frontend-design</code><button class="cp">Copy</button></div></td></tr>
+   <tr><td><a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude">Skills in the Claude app</a></td><td>Turn on Anthropic's built-in skills (a video-making skill may be listed) or upload a skill folder as a ZIP.</td><td>Customize › Skills › <b>+</b> › Upload a skill. Skills turned on here also load in Claude Code when signed in to the same account.</td></tr>
+  </tbody>
+ </table></div>
+ <p class="note" style="margin-top:14px">Run the <code>npx</code> commands in a terminal inside the project folder, then start Claude Code there with <code>claude</code>. Node.js must be installed first (<a href="https://nodejs.org">nodejs.org</a>).</p>
+</div></section>
+
+<style>
+.prompt{background:var(--code);color:#ecebe8;border-radius:14px;padding:0;margin-top:14px;overflow:hidden}
+.pbar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px 10px 18px;background:#1f1f25;color:#fff;font:600 14px Inter;flex-wrap:wrap}
+.prompt pre{margin:0;padding:18px;white-space:pre-wrap;font-size:13.5px;line-height:1.6;max-height:560px;overflow:auto}
+.prompt mark{background:none;color:var(--sun)}
+</style>
+<section class="band" id="prompt"><div class="wrap two">
+ <div>
+  <h2>The master prompt</h2>
+  <p>Copy it, replace everything in <b style="color:var(--coral)">[square brackets]</b>, attach the files and send. The frame numbers assume 30 fps; keep each beat 1.5 to 2 seconds.</p>
+  <p>The parts that matter most: the <b>motion rules</b> (they set the premium feel), <b>"never redraw the logo"</b>, and <b>asking for preview stills before the final render</b>, which saves a full re-render when something is off.</p>
+  <p class="note">Swap the five beats for your own story. A longer explainer ad works the same way: problem, product reveal, how it works, proof, call to action.</p>
+ </div>
+ <div class="prompt"><div class="pbar">Master prompt<button class="cp" data-copy="p-master">Copy prompt</button></div>
+<pre id="p-master">Build a [8]-second [vertical 9:16] motion-graphics [end card] for [BRAND], [one line on what it is]. Render an MP4 I can drop into CapCut.
+
+REFERENCES
+I've attached [two] reference videos. Match their motion style closely:
+- Every element enters with a blur-to-sharp reveal plus a slight scale-up (about 92% to 100%) on a soft spring. Nothing just appears.
+- Logo intro: the icon pops in alone, then slides left while the wordmark slides out from behind it, blurring into focus.
+- A soft, wide radial glow in the brand colour blooms behind the key element in each beat.
+- A cursor (simple white hand pointer with a soft shadow) taps UI elements: the element squishes to 95% on press, then a glow pulse ripples out.
+- Clean, minimal, lots of empty space, small centred elements, smooth premium easing. Calm, not loud.
+Do not copy any logos, text, apps or brand elements from the references. Only their motion style.
+
+SPECS
+- [1080 x 1920], [9:16], 30 fps, [8] seconds ([240] frames)
+- Export: MP4, H.264, high quality
+- Use only my attached files for the logo, icon and [badge]. Never redraw or recreate the logo. If a file is missing, leave its space empty and tell me.
+
+BRAND
+- Primary: [#HEX]  Accent: [#HEX]  Light: [#HEX]  Alert: [#HEX]
+- Type: [heavy bold grotesk, e.g. Inter Tight ExtraBold] from Google Fonts. Headlines: first line in [accent], second line in white.
+- Decorative shapes: [simple original shapes in brand colours, partly off-screen at the edges].
+
+TIMELINE
+1. THE HOOK (frames 0-54): [the problem, e.g. small chips that blur in one by one, then the cursor taps them and they scatter and blur away].
+2. THE TRANSITION (54-84): [a brand-colour circle grows from the centre with a feathered edge until it fills the screen; shapes bloom in from the edges].
+3. THE LOGO (84-132): [icon blurs in with a glow, slides left, wordmark slides out from behind it]. Hold briefly.
+4. THE PROOF (132-192): [logo eases up to the top third at 70%; photos or UI blur in; a two-line headline appears word by word].
+5. THE CLOSE (192-240): [a pill button blurs in; the cursor taps it; [badge] fades in about 140px from the bottom]. Hold to the end.
+
+AUDIO
+- Soft pop on each element that enters; a click on each cursor tap.
+- Voiceover [attached / coming later] starts at frame 6: "[script]". Adjust the beats so "[phrase 1]" lands on [beat], "[phrase 2]" on [beat] and the brand name on the logo reveal. Extend to [9] seconds if the voiceover needs it.
+- If I attached music, start it at [beat], low under the voice, fading out over the last 15 frames. Mix to about -14 LUFS.
+
+FINISH
+- Safe margin of 120px from all edges.
+- Render preview stills at frames [30, 70, 110, 170, 225] so I can check the layout, then render the final MP4 and send it to me.
+- Also send a version without the voiceover baked in, so I can add it as an overlay.</pre></div>
+</div></section>
+
+<style>
+.ex{background:var(--card)}
+</style>
+<section class="band ex" id="example"><div class="wrap two">
+ <div class="prompt" style="margin-top:0"><div class="pbar">Worked example: dating-app end card<button class="cp" data-copy="p-ex">Copy example</button></div>
+<pre id="p-ex">Build an 8-second vertical motion graphics end card for a spec ad I made for Tova, a dating app for African professionals. Use Remotion (or HyperFrames if simpler) and render an MP4 I can drop into CapCut.
+
+REFERENCES
+I've attached two reference videos. Match their motion style closely: [the five motion rules from the master prompt]. Do not copy any logos, text, apps or brand elements from the references.
+
+SPECS
+- 1080 x 1920, 9:16, 30 fps, 8 seconds (240 frames). MP4, H.264, high quality.
+- Use only my attached files for the Tova logo, the Tova "T" icon and the App Store badge. Never redraw or recreate the logo.
+
+BRAND
+- Tova purple #6A16E4, Tova yellow #F2BF55, pill white #F6F8F5, white #FFFFFF, red-flag red #D7263D
+- Type: Inter Tight ExtraBold or Plus Jakarta Sans ExtraBold. Headlines: first line yellow, second line white.
+- Decorative shapes: simple original daisy-style flowers (8 rounded petals) in yellow and white, partly off-screen.
+
+TIMELINE
+1. THE RED FLAGS (0-54): white background, faint warm glow. Four white pill chips with a thin red border, red flag icon and red text blur in one by one (frames 4, 12, 20, 28): "Love Bomber", "Ghost", "Situationship", "Ex's Best Friend". Faint red glow behind. At frame 38 the cursor taps the stack; the chips squish, then scatter and blur away (40-54).
+2. THE BLOOM (54-84): a purple circle grows from the centre with a feathered edge until it fills the screen. Flowers bloom in from 3-4 edges on a spring and drift slowly for the rest of the video.
+3. THE LOGO (84-132): the yellow "T" icon blurs in at the centre (blur 20px to 0, scale 85% to 100%) with a warm yellow glow. At frame 100 it slides left and the wordmark slides out from behind it. Hold briefly.
+4. THE MATCH (132-192): the logo eases up to the top third at 70%. Two circular photos (thin white border, about 300px) blur in and slide toward each other. Under them, word by word: "Real people." in yellow, "Zero swiping." in white.
+5. THE CLOSE (192-240): a white pill button blurs in: "Built for Exceptional Africans" in #1A1A1A. The cursor taps it: squish, then a yellow glow pulse. The App Store badge fades in about 140px from the bottom. Hold to the end.
+
+AUDIO
+- Soft pop on each chip and photo; a click on each cursor tap.
+- Voiceover starts at frame 6: "You can keep interviewing red flags... or meet real people, with zero swiping. Tova. Built for exceptional Africans." Adjust the beats so "red flags" lands on the chips, "real people" on the bloom or match, and "Tova" on the logo reveal. Extend to 9 seconds if needed.
+
+FINISH
+- Safe margin of 120px from all edges.
+- Render preview stills at frames 30, 70, 110, 170 and 225, then render the final MP4 and send it to me.</pre></div>
+ <div>
+  <h2>Worked example</h2>
+  <p>This is the brief behind the 9-second end card in the storyboard above. It works because every beat names its frames, its colours and its motion, so nothing is left to guess.</p>
+  <p>What happened after sending it:</p>
+  <ul class="list">
+   <li>Claude sent the five preview stills first, then the 8-second MP4 with pops and clicks.</li>
+   <li>The voiceover came next; Claude moved the beats so each line landed on its visual and stretched it to 9 seconds.</li>
+   <li>A different voice was swapped in with one message, without re-rendering the picture.</li>
+   <li>A 15-second version with a longer final hold was made for adding the voice as a CapCut overlay.</li>
+  </ul>
+  <p class="note">Spec ad: made as a concept, not for or by the brand.</p>
+ </div>
+</div></section>
+
+<style>
+.recipe{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:14px;margin-top:16px}
+.rc{border-top:4px solid var(--coral);padding-top:12px}
+.rc .v{font:800 30px "Inter Tight";letter-spacing:-.02em;color:var(--coral);white-space:nowrap}
+</style>
+<section class="band" id="style"><div class="wrap">
+ <h2>The motion recipe that makes it look premium</h2>
+ <p style="max-width:68ch">Put these numbers in any prompt. They are what separates a calm, expensive-looking piece from a busy slideshow.</p>
+ <div class="recipe">
+  <div class="rc"><div class="v">92 → 100%</div><h3>Scale on entry</h3><p>Every element grows slightly as it arrives, on a soft spring with a little settle.</p></div>
+  <div class="rc"><div class="v">18 → 0 px</div><h3>Blur to sharp</h3><p>Elements come into focus as they land. Nothing pops in at full sharpness.</p></div>
+  <div class="rc"><div class="v">95%</div><h3>Tap squish</h3><p>A cursor tap squeezes the element, then a glow ring ripples outward.</p></div>
+  <div class="rc"><div class="v">4–8 frames</div><h3>Stagger</h3><p>Chips, words and photos enter one after another, never together.</p></div>
+  <div class="rc"><div class="v">120 px</div><h3>Safe margin</h3><p>Keeps text clear of TikTok and Instagram buttons and captions.</p></div>
+  <div class="rc"><div class="v">−14 LUFS</div><h3>Loudness</h3><p>Standard level for social video, so the voice is never too quiet next to other posts.</p></div>
+ </div>
+</div></section>
+
+<style>
+.steps{counter-reset:s;list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps li{counter-increment:s;position:relative;padding:14px 0 14px 54px;border-bottom:1px solid var(--line)}
+.steps li::before{content:counter(s);position:absolute;left:0;top:12px;width:38px;height:38px;border-radius:50%;background:var(--ink);color:var(--bg);font:800 18px "Inter Tight";display:grid;place-items:center}
+.steps b{display:block;font-family:"Inter Tight";font-size:18px;margin-bottom:2px}
+</style>
+<section class="band ex" id="steps"><div class="wrap">
+ <h2>Step by step</h2>
+ <ol class="steps">
+  <li><b>Collect the files</b>Logo, icon, badge, photos at full size, two reference screen recordings, colours and fonts.</li>
+  <li><b>Choose a route and install</b>Claude app with file creation on, or Claude Code with the Remotion or HyperFrames skills.</li>
+  <li><b>Fill in the master prompt</b>Write each beat with its frame range, what enters, and how. Put the voiceover script in now even if the audio comes later.</li>
+  <li><b>Send it with the files attached</b>Say in the prompt which file is which (e.g. "logo.png is the full logo").</li>
+  <li><b>Check the preview stills</b>Look for cut-off text, crowded layouts and soft images before the full render.</li>
+  <li><b>Give feedback by frame or second</b>"At frame 110 the first letter is cut off" gets fixed faster than "the logo looks wrong".</li>
+  <li><b>Add the voiceover</b>Send the MP3 and ask Claude to move the beats so key phrases land on their visuals.</li>
+  <li><b>Export the versions you need</b>With and without the voice, a longer final hold for editing, or a 16:9 copy.</li>
+ </ol>
+</div></section>
+
+<style>
+.fu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+@media(max-width:760px){.fu{grid-template-columns:minmax(0,1fr)}}
+.fu .cmd{align-items:center;font-size:14px;padding:12px 10px 12px 14px;margin:0}
+.fu .cmd span{flex:1;font:15px/1.45 Inter}
+</style>
+<section class="band" id="followups"><div class="wrap">
+ <h2>Fix-up prompts to copy</h2>
+ <p style="max-width:68ch">Short follow-ups that worked on the example. Edit the numbers to match.</p>
+ <div class="fu">
+  <div class="cmd"><span>Here is the voiceover. Keep the beats, but move them so "[phrase]" lands on the [beat] and the brand name hits the logo reveal.</span><button class="cp">Copy</button></div>
+  <div class="cmd"><span>Use this voice instead. Keep the video exactly the same and re-sync the new voiceover to the same beats.</span><button class="cp">Copy</button></div>
+  <div class="cmd"><span>I'm adding the voiceover in CapCut as an overlay. Hold the last scene for 6 more seconds and send a version without the voice baked in.</span><button class="cp">Copy</button></div>
+  <div class="cmd"><span>Make the background music a bit louder, and let it dip less under the voice.</span><button class="cp">Copy</button></div>
+  <div class="cmd"><span>Make a 16:9 version (1920 x 1080). Re-lay out every scene for widescreen; keep the story, motion and sound.</span><button class="cp">Copy</button></div>
+  <div class="cmd"><span>At frame [110] the [first letter of the wordmark] is cut off. Fix it and send the stills at [104, 110, 116] before rendering again.</span><button class="cp">Copy</button></div>
+ </div>
+</div></section>
+
+<style>
+.tb{display:grid;grid-template-columns:repeat(auto-fit,minmax(17em,1fr));gap:14px;margin-top:16px}
+.tb div{background:var(--card);border-radius:12px;padding:16px}
+</style>
+<section class="band ex" id="trouble" style="background:var(--bg)"><div class="wrap">
+ <h2>Troubleshooting</h2>
+ <div class="tb">
+  <div><h3>The logo looks redrawn or wrong</h3><p>Attach the real logo files and repeat "never redraw or recreate the logo". If only a screenshot exists, ask Claude to cut it out and say it will be softer.</p></div>
+  <div><h3>Photos look blurry</h3><p>They were probably cropped from a small screenshot. Send the original photos at full size.</p></div>
+  <div><h3>Remotion won't render in the Claude app</h3><p>Remotion downloads a browser to render, which a sandbox may block. Ask Claude to render with its own code instead, or run Remotion in Claude Code on your own computer.</p></div>
+  <div><h3>Video ends before the voice</h3><p>Ask for a longer final hold, or tell Claude it may extend the length so the last line finishes.</p></div>
+  <div><h3>Lines land on the wrong visuals</h3><p>Give the exact words and the beat they belong to. Claude can find the pauses in the audio and line them up.</p></div>
+  <div><h3>It feels busy or cheap</h3><p>Cut elements, slow the staggers and reuse the motion recipe above. Calm and centred reads as premium.</p></div>
+ </div>
+</div></section>
+
+<style>
+footer{border-top:1px solid var(--line)}
+</style>
+<footer class="band"><div class="wrap note">Skill install commands come from each project's own docs: <a href="https://www.remotion.dev/docs/ai/skills">Remotion</a>, <a href="https://github.com/heygen-com/hyperframes">HyperFrames</a>, <a href="https://github.com/anthropics/skills">Anthropic skills</a> and <a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude">Claude Help Center</a>. Commands can change; check the linked page if one fails.</div></footer>
+
+<script>
+{
+const r=document.getElementById('ruler');
+r.insertAdjacentHTML('beforeend',[0,30,60,90,120,150,180,210,240].map(f=>`<i style="left:${f/240*100}%"></i><em style="left:${f/240*100}%">${f}</em>`).join(''));
+const fb=(btn,ok)=>{const t=btn.textContent;btn.textContent=ok?'Copied':'Select and copy';setTimeout(()=>btn.textContent=t,1600)};
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.cp');if(!b)return;
+  const id=b.dataset.copy;let txt='';
+  if(id)txt=document.getElementById(id).textContent;else{const c=b.parentElement.querySelector('code,span');txt=c?c.textContent:''}
+  try{navigator.clipboard.writeText(txt).then(()=>fb(b,true),()=>fb(b,false))}catch(err){fb(b,false)}
+});
+}
+</script>
+</body>
+</html>
