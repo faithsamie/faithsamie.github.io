@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Motion Graphics with Claude</title>
-<meta name="claude:search" content="A step-by-step guide for making bold, premium motion-graphics ads and end cards with Claude. It lists the skills to install with links and commands, gives a copyable master prompt and a worked example brief, and explains the motion style, review loop and follow-up prompts. Looks like an editing timeline with a strip of storyboard frames above coral and white sections.">
+<meta name="claude:search" content="A step-by-step guide for making bold, premium motion-graphics ads and end cards with Claude. It lists the skills to install with links and commands, gives a copyable master prompt and a worked example brief, and explains the motion style, review loop and follow-up prompts, and links to an AI content creation training. Looks like an editing timeline with a strip of storyboard frames above coral and white sections.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -41,7 +41,7 @@ pre,.scroll{overflow-x:auto}
 <header class="band top"><div class="wrap">
   <h1>Make bold motion graphics with Claude</h1>
   <p class="lede">A guide you can share: what to install, what to attach, the prompt to paste, and how to review and fix the video until it looks premium. Built from a 9-second app end card made this way.</p>
-  <nav class="nav"><a href="#install">Skills to install</a><a href="#prompt">Master prompt</a><a href="#example">Worked example</a><a href="#style">Motion recipe</a><a href="#steps">Step by step</a><a href="#followups">Fix-up prompts</a><a href="#trouble">Troubleshooting</a></nav>
+  <nav class="nav"><a href="#install">Skills to install</a><a href="#prompt">Master prompt</a><a href="#example">Worked example</a><a href="#style">Motion recipe</a><a href="#steps">Step by step</a><a href="#followups">Fix-up prompts</a><a href="#trouble">Troubleshooting</a><a href="#training">AI content training</a></nav>
 </div></header>
 
 <style>
@@ -288,6 +288,25 @@ FINISH
 </div></section>
 
 <style>
+.cta{background:var(--coral);color:#fff}
+.cta .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:center}
+@media(max-width:760px){.cta .wrap{grid-template-columns:minmax(0,1fr)}}
+.cta h2{color:#fff}.cta p{font-size:17px;max-width:60ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:14px 26px;border-radius:999px;background:#121214;color:#fff;font:700 17px "Inter Tight",Inter,sans-serif;text-decoration:none;box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.btn:hover{background:#fff;color:#121214}.btn:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.cta ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.cta li{padding-left:22px;position:relative}.cta li::before{content:"";position:absolute;left:0;top:9px;width:10px;height:10px;border-radius:50%;background:var(--sun)}
+</style>
+<section class="band cta" id="training"><div class="wrap">
+ <div>
+  <h2>Want to learn this properly?</h2>
+  <p>This guide shows one workflow. My AI content creation training is a beginner-friendly course that makes AI simple and practical for creators, professionals and business owners, from prompts to finished content you can post.</p>
+  <ul><li>Step-by-step lessons, no tech background needed</li><li>Prompts and workflows you can reuse for your own brand or clients</li></ul>
+ </div>
+ <div><a class="btn" href="https://myhub.nestuge.com/?utm_source=motion-guide&amp;utm_medium=guide&amp;utm_content=cta">Join the AI content training</a><p style="margin-top:12px;font-size:14.5px;opacity:.9">By Faith Samuel · opens myhub.nestuge.com</p></div>
+</div></section>
+
+<style>
 .fu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
 @media(max-width:760px){.fu{grid-template-columns:minmax(0,1fr)}}
 .fu .cmd{align-items:center;font-size:14px;padding:12px 10px 12px 14px;margin:0}
@@ -325,7 +344,7 @@ FINISH
 <style>
 footer{border-top:1px solid var(--line)}
 </style>
-<footer class="band"><div class="wrap note">Skill install commands come from each project's own docs: <a href="https://www.remotion.dev/docs/ai/skills">Remotion</a>, <a href="https://github.com/heygen-com/hyperframes">HyperFrames</a>, <a href="https://github.com/anthropics/skills">Anthropic skills</a> and <a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude">Claude Help Center</a>. Commands can change; check the linked page if one fails.</div></footer>
+<footer class="band"><div class="wrap note">Skill install commands come from each project's own docs: <a href="https://www.remotion.dev/docs/ai/skills">Remotion</a>, <a href="https://github.com/heygen-com/hyperframes">HyperFrames</a>, <a href="https://github.com/anthropics/skills">Anthropic skills</a> and <a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude">Claude Help Center</a>. Commands can change; check the linked page if one fails.<br>Guide by Faith Samuel · <a href="https://myhub.nestuge.com/?utm_source=motion-guide&amp;utm_medium=guide&amp;utm_content=footer">AI content creation training</a></div></footer>
 
 <script>
 {
