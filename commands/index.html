@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>30 Lighting Commands</title>
+<meta name="claude:search" content="A playable preview of a 15-second vertical reel re-lit by typed commands, plus a library of 30 lighting, time-of-day, weather and colour-mood commands. Tap any command to preview it on a pink and white desk by a window, copy its video-edit prompt, or copy all 30 at once. Like a prompt cheat sheet and animatic for short-form video.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Barlow+Condensed:wght@800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm studio monitor, the reel and the commands are the stars.
+   IDEA: an animatic on a phone beside a command cheat sheet, like an editor's LUT browser.
+   PICTURE: the phone playing the reel; every command card carries its own tiny re-lit room.
+   COLOUR and TYPE: near-black studio, off-white ink, one lime accent; Archivo + Inter, Barlow Condensed for commands.
+   LAYOUT: phone left (sticky on wide screens), timeline and prompt right, the 30-command library full width below. */
+:root{color-scheme:dark;--bg:#121211;--panel:#1C1C1A;--ink:#F3F0E8;--soft:#A8A49A;--line:#2F2E2B;--lime:#C8F031}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;margin:0;line-height:1.08;text-wrap:balance}
+button{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.wrap{max-width:1240px;margin:auto;padding:clamp(24px,4vw,48px) max(4vw,16px) 64px}
+.head h1{font-size:clamp(30px,5vw,46px);font-weight:800}
+.head p{color:var(--soft);margin:8px 0 0;max-width:64ch}
+.jump{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.jump a{color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600}
+.jump a:hover{border-color:var(--lime)}
+.grid{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:28px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:861px){.stage{position:sticky;top:16px}}
+.stage{display:flex;flex-direction:column;align-items:center;gap:14px}
+.phone{width:min(380px,88vw);border-radius:38px;padding:10px;background:#000;box-shadow:0 0 0 1px #333,0 30px 80px rgba(0,0,0,.6)}
+.screen{position:relative;aspect-ratio:9/16;border-radius:30px;overflow:hidden;background:#000;container-type:inline-size}
+.lay{position:absolute;inset:0;opacity:0;overflow:hidden}
+.lay img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lay i{position:absolute;inset:0;display:block}
+.flick{animation:flick 1.6s infinite}@keyframes flick{0%,100%{opacity:1}30%{opacity:.82}55%{opacity:.95}70%{opacity:.78}}
+.pulse{animation:pulse 1.4s ease-in-out infinite}@keyframes pulse{50%{opacity:.35}}
+.drift{animation:drift 6s ease-in-out infinite alternate}@keyframes drift{to{transform:translateX(-8%) scale(1.08)}}
+.spin{animation:spin 5s linear infinite;inset:auto!important;left:-100%!important;top:-100%!important;width:300%;height:300%}@keyframes spin{to{transform:rotate(360deg)}}
+.wave{animation:wave 4s ease-in-out infinite alternate}@keyframes wave{to{transform:translateY(-4%) scale(1.06)}}
+#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;mix-blend-mode:screen}
+.win{position:absolute;left:36%;top:3%;right:0;height:50%;backdrop-filter:blur(2.5px);-webkit-backdrop-filter:blur(2.5px);opacity:0}
+.label{position:absolute;left:6%;top:9%;background:#000;color:#fff;font:800 6.6cqw/1 "Barlow Condensed",Archivo,sans-serif;letter-spacing:.02em;padding:1.6cqw 2.6cqw 1.3cqw;white-space:nowrap;opacity:0;transition:opacity .12s}
+.label.on{opacity:1}
+.label b{display:inline-block;width:.5em;height:.9em;background:var(--lime);margin-left:.12em;vertical-align:-.08em;animation:blink .7s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.ui{position:absolute;inset:0;pointer-events:none;color:#fff;font-size:3.6cqw}
+.ui.off{display:none}
+.ui .top{position:absolute;top:4.5%;left:0;right:0;text-align:center;font:700 5cqw/1 Archivo,sans-serif;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.ui .side{position:absolute;right:4%;bottom:15%;display:flex;flex-direction:column;gap:5cqw;align-items:center;font-size:3cqw;font-weight:600}
+.ui .side svg{width:7.5cqw;height:7.5cqw;filter:drop-shadow(0 1px 3px rgba(0,0,0,.5))}
+.ui .side span{display:flex;flex-direction:column;align-items:center;gap:1cqw}
+.ui .bot{position:absolute;left:4.5%;right:20%;bottom:4.5%;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+.ui .who{display:flex;align-items:center;gap:2.4cqw;font-weight:600;margin-bottom:2cqw}
+.ui .av{width:8cqw;height:8cqw;border-radius:50%;background:linear-gradient(135deg,var(--lime),#7a9a10);flex:none}
+.ui .fl{border:1px solid rgba(255,255,255,.8);border-radius:2cqw;padding:.6cqw 2.2cqw;font-size:3.2cqw}
+.ui .cap{margin:0;line-height:1.35}
+.ui .bar{position:absolute;left:0;bottom:0;height:.7cqw;background:#fff;width:0}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;width:min(380px,88vw)}
+.btn{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:9px 14px;min-height:44px;cursor:pointer;font-weight:600}
+.btn:hover{border-color:var(--ink)}.btn:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+.btn.lime{background:var(--lime);color:#121211;border-color:var(--lime)}
+.time{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--soft);white-space:nowrap}
+.scrub{width:min(380px,88vw);accent-color:var(--lime);height:28px}
+.tg{display:flex;gap:8px;align-items:center;color:var(--soft);font-size:14px;cursor:pointer}
+.tg input{width:18px;height:18px;accent-color:var(--lime)}
+.note{color:var(--soft);font-size:13px;width:min(380px,88vw);margin:0}
+.now{width:min(380px,88vw);background:var(--panel);border:1px solid var(--lime);border-radius:12px;padding:10px 14px;font-size:14px;display:none}
+.now.on{display:block}.now b{font-family:"Barlow Condensed",Archivo,sans-serif;font-size:18px;letter-spacing:.02em}
+</style>
+<div class="wrap">
+  <header class="head">
+    <h1>One room. Thirty commands.</h1>
+    <p>Play the reel, or tap any of the 30 commands below to see it on your room. Every command has a prompt ready to paste into Higgsfield's video editor.</p>
+    <nav class="jump"><a href="#reel">The reel</a><a href="#library">All 30 commands</a></nav>
+  </header>
+  <div class="grid" id="reel">
+    <section class="stage" aria-label="Reel preview">
+      <div class="phone"><div class="screen" id="screen">
+        <div id="layers"></div>
+        <div class="lay" id="solo"></div>
+        <div class="win" id="win"></div>
+        <canvas id="fx"></canvas>
+        <div id="flash"></div>
+        <div class="label" id="label" aria-live="polite"></div>
+        <div class="ui" id="ui">
+          <div class="top">Reels</div>
+          <div class="side">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 21s-7.5-4.6-9.5-9.3C1 7.9 3.4 4.5 6.9 4.5c2 0 3.6 1.1 5.1 3 1.5-1.9 3.1-3 5.1-3 3.5 0 5.9 3.4 4.4 7.2C19.5 16.4 12 21 12 21z"/></svg>2.9K</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M21 11.5a8.5 8.5 0 1 1-4-7.2 8.5 8.5 0 0 1 4 7.2zm0 0V21l-3.5-2.5"/></svg>3.5K</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M22 3 9.5 13.5M22 3l-7 18-5.5-7.5L2 10z"/></svg>3K</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M6 3h12v18l-6-5-6 5z"/></svg>4.1K</span>
+          </div>
+          <div class="bot">
+            <div class="who"><i class="av"></i>faith__creator <span class="fl">Follow</span></div>
+            <p class="cap">One room. Six commands. No reshoot. Comment COMMANDS and I'll send you the full list…</p>
+          </div>
+          <i class="bar" id="bar"></i>
+        </div>
+      </div></div>
+      <div class="now" id="now">Previewing <b id="nowname"></b>. Press Play to go back to the reel.</div>
+      <input class="scrub" id="scrub" type="range" min="0" max="15" step="0.01" value="0" aria-label="Scrub the reel">
+      <div class="ctrl">
+        <button class="btn lime" id="play">Pause</button>
+        <button class="btn" id="restart">Restart</button>
+        <label class="tg"><input type="checkbox" id="showui" checked> Reels screen</label>
+        <span class="time" id="time">0.0 / 15.0s</span>
+      </div>
+      <p class="note">Preview only: simulated lighting on your room photo. This is a still from the real Higgsfield video.</p>
+    </section>
+
+<style>
+.side-col h2{font-size:clamp(24px,3vw,32px);font-weight:800}
+.side-col>p{color:var(--soft);margin:6px 0 18px}
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.tl button{width:100%;display:grid;grid-template-columns:62px minmax(0,1fr) 16px;gap:12px;align-items:center;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;cursor:pointer;min-height:56px}
+.tl button:hover{border-color:var(--soft)}
+.tl button.on{border-color:var(--lime);box-shadow:inset 3px 0 0 var(--lime)}
+.tl .ts{font-variant-numeric:tabular-nums;color:var(--soft);font-size:14px;white-space:nowrap}
+.tl .nm{font:800 19px/1 "Barlow Condensed",Archivo,sans-serif;letter-spacing:.02em}
+.tl .ds{display:block;color:var(--soft);font-size:13px;margin-top:3px}
+.sw{width:16px;height:16px;border-radius:50%}
+.pr{margin-top:32px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.pr .row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.pr h3{font-size:20px;font-weight:800}
+.pr p{color:var(--soft);font-size:14px;margin:0 0 12px}
+pre{margin:0;max-height:300px;overflow:auto;background:#0D0D0C;border:1px solid var(--line);border-radius:10px;padding:14px;font:13px/1.55 ui-monospace,Menlo,monospace;white-space:pre-wrap;color:#D9D5CB}
+</style>
+    <section class="side-col">
+      <h2>The reel timeline</h2>
+      <p>Tap a step to jump to it. Each change takes about half a second.</p>
+      <ol class="tl" id="tl"></ol>
+      <div class="pr">
+        <div class="row"><h3>Full reel prompt</h3><button class="btn" id="copyreel">Copy prompt</button></div>
+        <p>Attach MODEL, OUTFIT, WORKSPACE and LAPTOP, then paste this into Higgsfield.</p>
+        <pre id="prompt"></pre>
+      </div>
+    </section>
+  </div>
+
+<style>
+.lib{margin-top:clamp(48px,7vw,88px);padding-top:28px;border-top:1px solid var(--line)}
+.lib .lt{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.lib h2{font-size:clamp(28px,4vw,40px);font-weight:800}
+.lib .lt p{color:var(--soft);margin:6px 0 0;max-width:60ch}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+.chips button{border:1px solid var(--line);background:transparent;border-radius:999px;padding:8px 16px;min-height:44px;cursor:pointer;font-weight:600;font-size:14px}
+.chips button[aria-pressed=true]{background:var(--ink);color:#121211;border-color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px}
+.card{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px;align-items:stretch}
+.card.on{border-color:var(--lime)}
+.thumb{position:relative;aspect-ratio:9/16;border-radius:9px;overflow:hidden;cursor:pointer;border:0;padding:0;background:#000}
+.thumb .lay{opacity:1}
+.card .tx{display:flex;flex-direction:column;gap:4px;padding:2px 2px 0 0}
+.card .no{color:var(--soft);font-size:12px;font-variant-numeric:tabular-nums}
+.card .cmd{font:800 22px/1 "Barlow Condensed",Archivo,sans-serif;letter-spacing:.02em}
+.card .cat{font-size:12px;color:var(--lime);font-weight:600}
+.card .d{color:var(--soft);font-size:14px;line-height:1.4;margin:2px 0 6px}
+.card .acts{display:flex;gap:6px;margin-top:auto;flex-wrap:wrap}
+.card .acts .btn{min-height:40px;padding:7px 12px;font-size:14px}
+.tpl{margin-top:24px}
+</style>
+  <section class="lib" id="library">
+    <div class="lt">
+      <div><h2>All 30 commands</h2><p>Tap a picture to preview it on the phone. Copy gives you the full edit prompt for that one look.</p></div>
+      <button class="btn lime" id="copyall">Copy all 30</button>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Filter commands"></div>
+    <div class="cards" id="cards"></div>
+    <div class="pr tpl">
+      <div class="row"><h3>How each command prompt is built</h3></div>
+      <p>Run it in Higgsfield's video editor on your base clip. Only the last part changes per command.</p>
+      <pre id="tpl"></pre>
+    </div>
+  </section>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* o: [background, blend, animation class] ; p: particle mode */
+const LIB=[
+ {k:'dim',c:'Light',n:'/DIM LIGHT',d:'Dark room, only the screens light her face',sw:'#3A5A9A',f:'brightness(.3) saturate(.45)',o:[['linear-gradient(rgba(25,45,110,.45),rgba(10,20,50,.5))','multiply'],['radial-gradient(circle at 33% 48%,rgba(150,195,255,.75),transparent 20%)','screen']],
+  p:'the room is dark and dim. The only light comes from the laptop and monitor screens, lighting her face and hands in cool blue tones. Cold blue-grey shadows on the walls'},
+ {k:'warm',c:'Light',n:'/WARM LIGHT',d:'Golden lamp light fills the room',sw:'#F0A050',f:'brightness(.68) sepia(.35) saturate(1.3)',o:[['radial-gradient(circle at 18% 58%,rgba(255,170,80,.75),transparent 45%)','screen'],['linear-gradient(rgba(255,140,60,.22),rgba(255,110,40,.25))','soft-light']],
+  p:'a soft warm golden lamp light fills the room, glowing on her face, the desk, the chair and the wall, with amber shadows'},
+ {k:'neon',c:'Light',n:'/NEON',d:'Pink and blue neon, deep shadows',sw:'#FF3CA8',f:'brightness(.32) saturate(.4)',o:[['radial-gradient(circle at 18% 62%,rgba(255,40,160,.85),transparent 50%)','screen'],['radial-gradient(circle at 88% 32%,rgba(40,110,255,.8),transparent 50%)','screen']],
+  p:'vivid pink and blue neon light washes across her face, the desk and the chair. Deep shadows, strong color contrast, cinematic'},
+ {k:'moon',c:'Light',n:'/MOONLIGHT',d:'Cold blue moonlight through the window',sw:'#9EB8FF',f:'brightness(.28) saturate(.3)',o:[['linear-gradient(200deg,rgba(130,165,255,.75) 0%,rgba(90,130,230,.35) 35%,transparent 62%)','screen'],['linear-gradient(rgba(10,25,70,.4),rgba(5,10,40,.5))','multiply']],
+  p:'cold blue moonlight comes through the window and falls across the desk and one side of her face. The rest of the room is in deep shadow'},
+ {k:'candle',c:'Light',n:'/CANDLELIGHT',d:'Flickering candle glow, everything else dark',sw:'#FF9A3C',f:'brightness(.3) sepia(.5) saturate(1.4)',o:[['radial-gradient(circle at 30% 62%,rgba(255,150,60,.85),transparent 32%)','screen','flick']],
+  p:'the room is lit only by a few candles on the desk. A soft, flickering orange glow on her face and hands, with the rest of the room falling into darkness'},
+ {k:'ring',c:'Light',n:'/RING LIGHT',d:'Clean, bright creator lighting on her face',sw:'#FFFFFF',f:'brightness(.75) saturate(.9)',o:[['radial-gradient(circle at 62% 42%,rgba(255,255,255,.6),transparent 34%)','screen']],
+  p:'a bright ring light in front of her lights her face evenly, with a soft catchlight in her eyes. The background stays slightly darker, clean and modern'},
+ {k:'glow',c:'Light',n:'/SCREEN GLOW ONLY',d:'Pitch dark, lit only by the laptop',sw:'#AFCBFF',f:'brightness(.18) saturate(.3)',o:[['radial-gradient(circle at 33% 48%,rgba(170,210,255,.9),transparent 18%)','screen'],['linear-gradient(rgba(0,0,10,.4),rgba(0,0,10,.4))','multiply']],
+  p:'the room is pitch dark. The only light is the white-blue glow of the laptop screen on her face, sharp and focused, like working late at night'},
+ {k:'softbox',c:'Light',n:'/STUDIO SOFTBOX',d:'Even, soft, professional studio light',sw:'#E8E6E0',f:'brightness(1.06) saturate(.85) contrast(.92)',o:[['linear-gradient(rgba(255,255,255,.18),rgba(255,255,255,.1))','screen']],
+  p:'soft, even studio softbox lighting fills the room, flattering her face with no harsh shadows, clean and professional like a photo shoot'},
+ {k:'rim',c:'Light',n:'/RIM LIGHT',d:'Dark room, cool light outlining her edges',sw:'#78B4FF',f:'brightness(.35) saturate(.6)',o:[['linear-gradient(270deg,rgba(120,180,255,.75) 0,transparent 38%)','screen']],
+  p:'the room is dark and a cool backlight behind her draws a bright thin outline around her hair, shoulders and profile, cinematic and dramatic'},
+ {k:'fairy',c:'Light',n:'/FAIRY LIGHTS',d:'Tiny warm string lights twinkling',sw:'#FFD27A',f:'brightness(.35) sepia(.3)',o:[['radial-gradient(ellipse 70% 30% at 60% 8%,rgba(255,200,120,.5),transparent)','screen']],x:'fairy',
+  p:'warm fairy lights strung across the window and wall twinkle softly. The room is dim and cozy, with tiny points of golden light reflecting on her face'},
+ {k:'sunrise',c:'Time of day',n:'/SUNRISE',d:'Soft pink and peach early-morning light',sw:'#FFB0A0',f:'brightness(.85) saturate(1.2)',o:[['linear-gradient(200deg,rgba(255,170,190,.55),rgba(255,200,140,.3) 40%,transparent 70%)','screen']],
+  p:'soft early-morning sunrise light comes through the window in pink and peach tones, gentle and fresh. The sky outside is pale pink and gold'},
+ {k:'golden',c:'Time of day',n:'/GOLDEN HOUR',d:'Warm, glowing late-afternoon sun',sw:'#FFB347',f:'brightness(.92) sepia(.35) saturate(1.5)',o:[['linear-gradient(205deg,rgba(255,170,60,.6),rgba(255,140,40,.25) 45%,transparent 75%)','screen']],
+  p:'warm golden-hour sunlight pours through the window, wrapping her face and the desk in a soft honey glow with long gentle shadows'},
+ {k:'sunset',c:'Time of day',n:'/SUNSET',d:'Orange golden-hour rays across the desk',sw:'#FF7A2E',f:'brightness(.82) sepia(.4) saturate(1.6)',o:[['linear-gradient(205deg,rgba(255,130,40,.75) 5%,rgba(255,90,60,.3) 45%,transparent 75%)','screen'],['repeating-linear-gradient(115deg,rgba(255,190,110,.22) 0 6%,transparent 6% 12%)','screen']],
+  p:'low orange sunset light streams through the window in warm rays across her face, the desk and the chair, with long soft shadows. The sky outside is orange and pink'},
+ {k:'bluehour',c:'Time of day',n:'/BLUE HOUR',d:'Deep blue dusk, calm and quiet',sw:'#4A6CC8',f:'brightness(.45) saturate(.7)',o:[['linear-gradient(rgba(40,70,160,.45),rgba(30,50,130,.45))','multiply'],['linear-gradient(200deg,rgba(80,120,255,.45),transparent 55%)','screen']],
+  p:'deep blue dusk light, the moment just after sunset. The whole room takes on a calm, soft blue tone and the sky outside is rich navy'},
+ {k:'midnight',c:'Time of day',n:'/MIDNIGHT',d:'Late night, almost black, one cool glow',sw:'#1E2A55',f:'brightness(.15) saturate(.2)',o:[['radial-gradient(circle at 33% 48%,rgba(120,150,255,.45),transparent 15%)','screen']],
+  p:'it is the middle of the night. The room is almost black, the window shows a dark night sky, and only a faint cool glow touches her face'},
+ {k:'overcast',c:'Time of day',n:'/OVERCAST NOON',d:'Flat, soft, grey daylight',sw:'#C9CED4',f:'brightness(.95) saturate(.55) contrast(.9)',o:[['linear-gradient(rgba(200,210,220,.2),rgba(200,210,220,.2))','screen']],
+  p:'flat, soft daylight from a cloudy grey midday sky. Gentle, shadowless light with muted colors throughout the room'},
+ {k:'rain',c:'Weather',n:'/RAIN',d:'Rain down the glass, grey storm light',sw:'#8A949E',f:'brightness(.58) saturate(.35) contrast(.92)',o:[['linear-gradient(rgba(120,135,150,.35),rgba(60,70,85,.4))','multiply']],x:'rain',
+  p:'heavy rain runs down the window glass with visible droplets and streaks. Soft grey stormy light fills the room and the view outside is blurred by the rain'},
+ {k:'storm',c:'Weather',n:'/THUNDERSTORM',d:'Dark storm with lightning flashes',sw:'#5B6170',f:'brightness(.32) saturate(.3)',o:[['linear-gradient(rgba(40,50,70,.4),rgba(20,25,40,.5))','multiply']],x:'storm',
+  p:'a dark thunderstorm outside. Heavy rain lashes the window and bright flashes of lightning briefly light up the whole room and her face'},
+ {k:'snow',c:'Weather',n:'/SNOW',d:'Snow falling outside, cold bright light',sw:'#DDE8F5',f:'brightness(.88) saturate(.5)',o:[['linear-gradient(rgba(200,220,255,.25),rgba(200,220,255,.15))','screen']],x:'snow',
+  p:'snow falls steadily outside the window, the ground is white, and cool bright winter light fills the room with a soft blue-white tone'},
+ {k:'fog',c:'Weather',n:'/FOG',d:'Misty haze, softened and dreamy',sw:'#D7DCE0',f:'brightness(.88) saturate(.4) contrast(.75)',o:[['linear-gradient(rgba(230,235,240,.15),rgba(230,235,240,.55))','screen','drift']],
+  p:'thick fog outside the window and a soft misty haze in the room. Everything looks hushed and dreamy, with low contrast and diffused light'},
+ {k:'heat',c:'Weather',n:'/HEATWAVE',d:'Harsh, bright, sun-baked afternoon',sw:'#FFC04D',f:'brightness(1.08) sepia(.3) saturate(1.6) contrast(1.05)',o:[['linear-gradient(rgba(255,150,50,.25),rgba(255,120,40,.25))','soft-light']],
+  p:'a scorching hot afternoon. Harsh, bright, yellow-orange sunlight blasts through the window with strong shadows and a hazy, sun-baked feel'},
+ {k:'aurora',c:'Weather',n:'/AURORA',d:'Northern lights glowing outside the window',sw:'#4CFFB0',f:'brightness(.3) saturate(.5)',o:[['linear-gradient(200deg,rgba(60,255,170,.6),rgba(150,80,255,.45) 35%,transparent 60%)','screen','wave']],
+  p:'the northern lights glow in green and purple waves across the night sky outside the window, casting soft green and violet light into the dark room and onto her face'},
+ {k:'noir',c:'Colour mood',n:'/NOIR',d:'Black and white, hard shadows',sw:'#777777',f:'grayscale(1) contrast(1.35) brightness(.78)',o:[['radial-gradient(ellipse at center,transparent 45%,rgba(0,0,0,.65))','multiply'],['repeating-linear-gradient(100deg,rgba(255,255,255,.12) 0 4%,transparent 4% 9%)','screen']],
+  p:'black-and-white film noir look. High contrast, deep black shadows, and hard light through the window blinds casting striped shadows across her face'},
+ {k:'cyber',c:'Colour mood',n:'/CYBERPUNK',d:'Magenta and cyan, futuristic night',sw:'#B23CFF',f:'brightness(.35) saturate(.5)',o:[['linear-gradient(135deg,rgba(255,0,200,.6),transparent 50%,rgba(0,230,255,.6))','screen']],
+  p:'a futuristic cyberpunk look. Saturated magenta and cyan light from opposite sides, dark shadows, and a glowing city-at-night feel through the window'},
+ {k:'vintage',c:'Colour mood',n:'/VINTAGE FILM',d:'Faded, warm, 1970s film look',sw:'#C9A27A',f:'sepia(.45) contrast(.85) brightness(.95) saturate(.85)',o:[['radial-gradient(ellipse at center,transparent 50%,rgba(60,30,10,.55))','multiply']],
+  p:'a faded vintage 1970s film look. Warm washed-out colors, soft contrast, light film grain and a gentle dark vignette at the edges'},
+ {k:'teal',c:'Colour mood',n:'/TEAL AND ORANGE',d:'Blockbuster colour grade',sw:'#1FA3A8',f:'brightness(.85) saturate(1.3)',o:[['linear-gradient(rgba(0,140,160,.4),rgba(0,90,120,.4))','soft-light'],['radial-gradient(circle at 62% 40%,rgba(255,150,70,.4),transparent 30%)','screen']],
+  p:'a cinematic teal-and-orange color grade. Cool teal shadows across the room and warm orange tones on her skin, like a big-budget movie'},
+ {k:'pastel',c:'Colour mood',n:'/PASTEL DREAM',d:'Soft pink and lilac, light and airy',sw:'#F4B8E4',f:'brightness(1.12) saturate(.7) contrast(.85)',o:[['linear-gradient(160deg,rgba(255,180,220,.35),rgba(190,170,255,.3))','screen']],
+  p:'a soft pastel dream look. The room glows in light pink and lilac tones, airy and bright, with gentle low-contrast light'},
+ {k:'red',c:'Colour mood',n:'/RED ALERT',d:'Pulsing red emergency light',sw:'#FF2A2A',f:'brightness(.3) saturate(.3)',o:[['linear-gradient(rgba(255,30,30,.65),rgba(200,0,0,.6))','screen','pulse']],
+  p:'a pulsing red emergency light floods the room, fading in and out every second, washing her face and the desk in deep red, tense and dramatic'},
+ {k:'under',c:'Colour mood',n:'/UNDERWATER',d:'Blue-green light with rippling caustics',sw:'#1A9BB0',f:'brightness(.55) saturate(.6)',o:[['linear-gradient(rgba(0,120,160,.5),rgba(0,70,110,.5))','multiply'],['repeating-radial-gradient(circle at 40% 30%,rgba(140,255,255,.1) 0 2%,transparent 2% 6%)','screen','wave']],
+  p:'the room looks like it is underwater. Blue-green light with rippling water caustics moving across the walls, the desk and her face'},
+ {k:'disco',c:'Colour mood',n:'/DISCO',d:'Spinning coloured party lights',sw:'#FF6AD5',f:'brightness(.3) saturate(.5)',o:[['conic-gradient(from 0deg,rgba(255,60,180,.55),rgba(60,120,255,.55),rgba(255,220,60,.55),rgba(60,255,170,.55),rgba(255,60,180,.55))','screen','spin']],
+  p:'colorful disco lights spin around the room, sweeping pink, blue, yellow and green spots across the walls, the desk and her face, like a party'}
+];
+const byK=Object.fromEntries(LIB.map(L=>[L.k,L]));
+const DAY={k:'day',n:'Daylight',d:'Bright sun through the window, screens on',sw:'#F3E6C8',f:'brightness(1.04) saturate(1.05)',o:[]};
+const REEL=[[DAY,0],[byK.dim,2],[byK.warm,4.5],[byK.neon,7],[byK.moon,9.5],[byK.sunset,12],[byK.rain,14]];
+const DUR=15,FADE=.5;
+const layHTML=(L,alt)=>`<img src="room.jpg" alt="${esc(alt||'')}" style="filter:${L.f}">${L.o.map(([bg,m,a])=>`<i class="${a||''}" style="background:${bg};mix-blend-mode:${m}"></i>`).join('')}`;
+
+/* reel layers */
+const layers=$('#layers');
+layers.innerHTML=REEL.map(([L],i)=>`<div class="lay" style="${i===0?'opacity:1':''}">${layHTML(L,i===0?'The desk by the window':'')}</div>`).join('');
+const lays=[...layers.children];
+$('#tl').innerHTML=REEL.map(([L,s],i)=>{const e=REEL[i+1]?.[1]??DUR;return `<li><button data-i="${i}"><span class="ts">${s}–${e}s</span><span><span class="nm">${esc(L.n)}</span><span class="ds">${esc(L.d)}</span></span><i class="sw" style="background:${L.sw}"></i></button></li>`}).join('');
+const tlb=[...document.querySelectorAll('#tl button')];
+
+/* library */
+const CATS=['All','Light','Time of day','Weather','Colour mood'];let cat='All';
+$('#chips').innerHTML=CATS.map(c=>`<button aria-pressed="${c==='All'}" data-c="${c}">${c}${c==='All'?' (30)':''}</button>`).join('');
+function drawCards(){
+  $('#cards').innerHTML=LIB.map((L,i)=>cat!=='All'&&L.c!==cat?'':`<article class="card" data-i="${i}">
+    <button class="thumb" data-act="pv" data-i="${i}" aria-label="Preview ${esc(L.n)}"><div class="lay">${layHTML(L)}</div></button>
+    <div class="tx"><span class="no">${String(i+1).padStart(2,'0')} · <span class="cat">${L.c}</span></span><span class="cmd">${esc(L.n)}</span><p class="d">${esc(L.d)}</p>
+    <div class="acts"><button class="btn" data-act="pv" data-i="${i}">Preview</button><button class="btn" data-act="cp" data-i="${i}">Copy prompt</button></div></div></article>`).join('');
+  markCard();}
+const TPL=p=>`Keep everything exactly the same: same person, same face, same outfit, same pose and movement, same room, same camera and framing. Change only the lighting and atmosphere: ${p}. No text. No other changes.`;
+$('#tpl').textContent=TPL('[the command line goes here]');
+
+/* particles */
+const cv=$('#fx'),cx=cv.getContext('2d'),scr=$('#screen'),flash=$('#flash');let drops=[],beads=[],flakes=[],bulbs=[];
+function sizeFx(){const r=scr.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);cv.width=r.width*d;cv.height=r.height*d;
+  drops=Array.from({length:140},()=>({x:Math.random(),y:Math.random(),v:.9+Math.random()*.8,l:.02+Math.random()*.03}));
+  beads=Array.from({length:60},()=>({x:.37+Math.random()*.63,y:Math.random()*.5+.03,v:.02+Math.random()*.06,r:1+Math.random()*2.5}));
+  flakes=Array.from({length:110},()=>({x:Math.random(),y:Math.random(),v:.05+Math.random()*.08,r:1+Math.random()*2.6,w:Math.random()*6}));
+  bulbs=Array.from({length:22},(_,i)=>({x:.38+i*.029,y:.06+Math.sin(i*.55)*.025+.03,ph:Math.random()*6}));}
+const ro=new ResizeObserver(sizeFx);ro.observe(scr);
+let now=0;
+function drawFx(mode,dt){const W=cv.width,H=cv.height;cx.clearRect(0,0,W,H);if(!mode)return;
+  cx.save();cx.beginPath();cx.rect(W*.36,H*.03,W*.64,H*.5);cx.clip();
+  if(mode==='rain'||mode==='storm'){cx.strokeStyle='rgba(220,230,240,.55)';cx.lineWidth=Math.max(1,W/400);
+    for(const d of drops){d.y+=d.v*dt*(mode==='storm'?1.4:1);if(d.y>1){d.y=-.05;d.x=Math.random()}const x=W*(.36+d.x*.64),y=H*(.03+d.y*.5);cx.beginPath();cx.moveTo(x,y);cx.lineTo(x-W*(mode==='storm'?.01:.004),y+H*d.l);cx.stroke();}
+    cx.fillStyle='rgba(235,240,245,.7)';for(const b of beads){b.y+=b.v*dt;if(b.y>.53){b.y=.03;b.x=.37+Math.random()*.63}cx.beginPath();cx.arc(W*b.x,H*b.y,b.r*W/380,0,7);cx.fill();}}
+  if(mode==='snow'){cx.fillStyle='rgba(255,255,255,.9)';for(const f of flakes){f.y+=f.v*dt;if(f.y>1){f.y=-.02;f.x=Math.random()}const x=W*(.36+f.x*.64+Math.sin(now+f.w)*.01),y=H*(.03+f.y*.5);cx.beginPath();cx.arc(x,y,f.r*W/380,0,7);cx.fill();}}
+  cx.restore();
+  if(mode==='fairy'){for(const b of bulbs){const a=.55+.45*Math.sin(now*3+b.ph);const g=cx.createRadialGradient(W*b.x,H*b.y,0,W*b.x,H*b.y,W*.03);g.addColorStop(0,`rgba(255,220,140,${a})`);g.addColorStop(1,'rgba(255,200,120,0)');cx.fillStyle=g;cx.beginPath();cx.arc(W*b.x,H*b.y,W*.03,0,7);cx.fill();}}
+  flash.style.opacity=mode==='storm'?Math.max(0,(Math.sin(now*1.7)>.97?.7:0)+(Math.sin(now*2.3+1)>.985?.5:0)):0;}
+
+/* playback */
+let t=0,sel=null,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,last=performance.now();
+const lab=$('#label'),bar=$('#bar'),time=$('#time'),scrub=$('#scrub'),win=$('#win'),solo=$('#solo');
+function setLabel(txt,since){if(!txt){lab.classList.remove('on');return}const n=Math.min(txt.length,Math.floor(since/.03)+1);lab.textContent=txt.slice(0,n);if(n<txt.length)lab.append(document.createElement('b'));lab.classList.add('on')}
+let selAt=0;
+function render(dt){
+  if(sel!==null){const L=LIB[sel];setLabel(L.n,now-selAt);solo.style.opacity=Math.min(1,(now-selAt)/FADE);win.style.opacity=(L.x==='rain'||L.x==='storm'||L.x==='snow')?1:0;drawFx(L.x,dt);tlb.forEach(b=>b.classList.remove('on'));return}
+  solo.style.opacity=0;
+  lays.forEach((el,i)=>{if(!i)return;const s=REEL[i][1];el.style.opacity=t>=s?Math.min(1,(t-s)/FADE):0});
+  let c=0;REEL.forEach(([,s],i)=>{if(t>=s)c=i});
+  setLabel(REEL[c][0].n==='Daylight'?'':REEL[c][0].n,t-REEL[c][1]);
+  const rain=t>=14?Math.min(1,(t-14)/FADE):0;cv.style.opacity=rain;win.style.opacity=rain;drawFx(rain>0?'rain':null,dt);
+  tlb.forEach((b,i)=>b.classList.toggle('on',i===c));
+  bar.style.width=(t/DUR*100)+'%';time.textContent=t.toFixed(1)+' / 15.0s';scrub.value=t;}
+function loop(ts){const dt=Math.min(.05,(ts-last)/1000);last=ts;now+=dt;if(playing&&sel===null){t+=dt;if(t>=DUR)t=0}if(sel!==null)cv.style.opacity=1;render(dt);requestAnimationFrame(loop)}
+function setPlay(p){playing=p;$('#play').textContent=p?'Pause':'Play'}
+function exitSolo(){sel=null;$('#now').classList.remove('on');flash.style.opacity=0;markCard()}
+function markCard(){document.querySelectorAll('.card').forEach(c=>c.classList.toggle('on',+c.dataset.i===sel))}
+function preview(i){sel=i;selAt=now;setPlay(false);solo.innerHTML=layHTML(LIB[i]);$('#nowname').textContent=LIB[i].n;$('#now').classList.add('on');markCard();
+  if(matchMedia('(max-width:860px)').matches)$('#reel').scrollIntoView({behavior:'smooth'});}
+setPlay(playing);
+$('#play').addEventListener('click',()=>{if(sel!==null){exitSolo();setPlay(true)}else setPlay(!playing)});
+$('#restart').addEventListener('click',()=>{exitSolo();t=0;setPlay(true)});
+scrub.addEventListener('input',()=>{exitSolo();t=+scrub.value;setPlay(false)});
+$('#showui').addEventListener('change',e=>$('#ui').classList.toggle('off',!e.target.checked));
+$('#tl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;exitSolo();t=REEL[+b.dataset.i][1]+.01;setPlay(true)});
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;[...$('#chips').children].forEach(x=>x.setAttribute('aria-pressed',x===b));drawCards()});
+function copy(text,btn,label){const done=()=>{btn.textContent='Copied';setTimeout(()=>btn.textContent=label,1600)};
+  if(navigator.clipboard)navigator.clipboard.writeText(text).then(done).catch(()=>fallback(text,btn,label));else fallback(text,btn,label)}
+function fallback(text,btn,label){const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity=0;document.body.append(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}ta.remove();btn.textContent=ok?'Copied':'Copy failed';setTimeout(()=>btn.textContent=label,1600)}
+$('#cards').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const i=+b.dataset.i;
+  if(b.dataset.act==='pv')preview(i);else copy(TPL(LIB[i].p),b,'Copy prompt')});
+const ALL='30 LIGHTING COMMANDS\nRun each in the video editor on your base clip. Start every prompt with:\n"Keep everything exactly the same: same person, same face, same outfit, same pose and movement, same room, same camera and framing. Change only the lighting and atmosphere:" then add the line below, and end with "No text. No other changes."\n\n'+
+  CATS.slice(1).map(c=>c.toUpperCase()+'\n'+LIB.map((L,i)=>L.c===c?`${String(i+1).padStart(2,'0')}. ${L.n}: ${L.p}.`:'').filter(Boolean).join('\n')).join('\n\n');
+$('#copyall').addEventListener('click',e=>copy(ALL,e.currentTarget,'Copy all 30'));
+document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|BUTTON/.test(e.target.tagName))return;if(e.key===' '){e.preventDefault();$('#play').click()}});
+drawCards();
+requestAnimationFrame(loop);
+
+const PROMPT=`A single continuous vertical shot, 15 seconds, 9:16. The camera is locked off and never moves, positioned at the end of the desk at chest height, looking at her in three-quarter view. No cuts.
+
+REFERENCES: Use the attached MODEL image for the woman's face, hair and body. Use the attached OUTFIT image for her clothes. Use the attached WORKSPACE image for the room: the white desk, the cream textured armchair, the two monitors, the pink keyboard and desk mat, the pink and white desk accessories, the framed art, and the large window with the white curtain tied back. Use the attached LAPTOP image for the laptop if provided. She never changes: same face, same outfit, same position for all 15 seconds.
+
+ADDED ITEM: An open laptop sits in the center of the desk in front of her, placed in front of the pink keyboard, which stays untouched. The laptop screen faces her and is switched on, glowing bright and clear, showing a soft, busy interface with moving content. The text on screen is never readable. Both monitors are also switched on and softly glowing. The glow from the screens lights her face and hands throughout.
+
+SEATING AND POSE: She sits upright in the cream armchair, turned toward the desk, three-quarter view. Both hands are on the laptop keyboard, typing steadily, eyes on the screen. Small natural movements only. She never stands up or looks at the camera. The chair, desk and every object on it stay in the same position.
+
+THE WINDOW: The large window behind the desk is fully visible, with the blinds raised all the way up so the glass is clear. The white curtain stays tied back at the side.
+
+ON-SCREEN TEXT: A small label in the top-left corner, in bold white uppercase condensed font on a thin black bar, styled like a software command. Each label appears when the lighting changes and stays until the next one. Spell every label exactly as written, with the slash.
+
+0-2 seconds: Bright, warm natural daylight through the window. All screens on. No label.
+2-4.5 seconds: Label "/DIM LIGHT". ${byK.dim.p}.
+4.5-7 seconds: Label "/WARM LIGHT". ${byK.warm.p}.
+7-9.5 seconds: Label "/NEON". ${byK.neon.p}.
+9.5-12 seconds: Label "/MOONLIGHT". ${byK.moon.p}.
+12-14 seconds: Label "/SUNSET". ${byK.sunset.p}.
+14-15 seconds: Label "/RAIN". ${byK.rain.p}. She keeps typing.
+
+RULES: Her face, outfit and seated pose never change. The desk, chair, laptop, monitors and camera never move. All screens stay on. Only the lighting, the weather and the label change. No other text, captions or logos. Smooth, realistic lighting transitions of about half a second.`;
+$('#prompt').textContent=PROMPT;
+$('#copyreel').addEventListener('click',e=>copy(PROMPT,e.currentTarget,'Copy prompt'));
+}
+</script>
+</body>
+</html>
